@@ -66,7 +66,7 @@ What changed in the description the agent reads:
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Agent calls a tool] --> B{Failed?}
     B -- no --> Z[Answer returned]
     B -- yes --> C[Agent reads the error and retries] --> Z
