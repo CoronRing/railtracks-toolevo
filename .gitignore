@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.agent_temp/
+.log/
+.railtracks/
+dist/
+toolevo.json
+*.toolevo.json
+examples/blender_asset/workspace/
