@@ -11,9 +11,12 @@ keywords = ["railtracks", "ai-agents", "llm", "tool-calling", "function-calling"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
 ]
 dependencies = [
     "railtracks>=1.8.1",
@@ -21,6 +24,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/CoronRing/railtracks-toolevo"
+Documentation = "https://github.com/CoronRing/railtracks-toolevo/blob/main/docs/design.md"
 Issues = "https://github.com/CoronRing/railtracks-toolevo/issues"
 Railtracks = "https://github.com/RailtownAI/railtracks"
 
@@ -40,6 +44,7 @@ dev = [
 
 [tool.ruff]
 line-length = 120
+extend-exclude = ["README.md"]
 
 [tool.ruff.lint]
 extend-select = ["I", "UP", "B"]

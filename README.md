@@ -1,19 +1,20 @@
 # railtracks-toolevo: self-healing tool descriptions for AI agents
 
+[![PyPI](https://img.shields.io/pypi/v/railtracks-toolevo)](https://pypi.org/project/railtracks-toolevo/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/)
 [![Railtracks](https://img.shields.io/badge/built%20for-Railtracks-6f42c1)](https://github.com/RailtownAI/railtracks)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/CoronRing/railtracks-toolevo/blob/main/LICENSE)
 
 **Your agent's tools teach themselves.** `railtracks-toolevo` is a drop-in middleware for [Railtracks](https://github.com/RailtownAI/railtracks) agents. It watches tool calls fail and recover, rewrites the tool's description so the next call gets it right the first time, and keeps a change only if replaying the model's own decisions proves it helps. No tool is ever run twice.
 
 > **Tool descriptions are the interface between an LLM and your code.** When a description leaves out a rule the tool enforces (a value format, an allowed list, the order of calls), the agent guesses, fails, reads the error and tries again. Nothing crashes, so nobody fixes it, and you pay for the extra calls on every request. ToolEvo closes that loop automatically.
 
 <p align="center">
-  <img src="docs/images/stool.png" width="30%" alt="Low-poly wooden stool built in Blender by a Railtracks agent">
-  <img src="docs/images/lamp.png" width="30%" alt="Low-poly desk lamp built in Blender by a Railtracks agent">
-  <img src="docs/images/mailbox.png" width="30%" alt="Low-poly red mailbox built in Blender by a Railtracks agent">
+  <img src="https://raw.githubusercontent.com/CoronRing/railtracks-toolevo/main/docs/images/stool.png" width="30%" alt="Low-poly wooden stool built in Blender by a Railtracks agent">
+  <img src="https://raw.githubusercontent.com/CoronRing/railtracks-toolevo/main/docs/images/lamp.png" width="30%" alt="Low-poly desk lamp built in Blender by a Railtracks agent">
+  <img src="https://raw.githubusercontent.com/CoronRing/railtracks-toolevo/main/docs/images/mailbox.png" width="30%" alt="Low-poly red mailbox built in Blender by a Railtracks agent">
 </p>
-<p align="center"><sub>Three models built by the <a href="examples/blender_asset/build.py">Blender demo</a>. The first took 9 tool calls with 4 failures; after ToolEvo healed three tool descriptions, the next two took 4 calls with none.</sub></p>
+<p align="center"><sub>Three models built by the <a href="https://github.com/CoronRing/railtracks-toolevo/blob/main/examples/blender_asset/build.py">Blender demo</a>. The first took 9 tool calls with 4 failures; after ToolEvo healed three tool descriptions, the next two took 4 calls with none.</sub></p>
 
 ## Why ToolEvo
 
@@ -27,7 +28,7 @@
 ## Quick start
 
 ```bash
-pip install git+https://github.com/CoronRing/railtracks-toolevo
+pip install railtracks-toolevo
 ```
 
 ```python
@@ -82,14 +83,14 @@ flowchart TD
 3. **Gate.** The model's earlier decisions are replayed with the new text. A failure counts as fixed when the model now makes the call that later worked. A call that already worked must stay the same (decisions that vary on their own are detected with a control replay and skipped).
 4. **Commit.** Accepted text becomes a new version in `toolevo.json`. `evo.store.revert(tool, version)` undoes it.
 
-The method is a practical version of DATE (Dynamic Agentic Tool Evolution): replay the decision, never the execution. The full design and its limits are in [docs/design.md](docs/design.md).
+The method is a practical version of DATE (Dynamic Agentic Tool Evolution): replay the decision, never the execution. The full design and its limits are in [docs/design.md](https://github.com/CoronRing/railtracks-toolevo/blob/main/docs/design.md).
 
 ## Demos
 
 | Demo | What it shows | Result (gpt-6-luna) |
 |---|---|---|
-| [`examples/weather.py`](examples/weather.py) | A weather tool that wants "City, CC" but only says "The city." | 2 calls before healing, 1 after. Healing cost $0.0001. |
-| [`examples/blender_asset/build.py`](examples/blender_asset/build.py) | An agent that builds 3D models in headless Blender. Three asset tools start from one-line descriptions that hide six rules; `run_blender` stays frozen. | Stool: 9 calls, 4 failed. Lamp and mailbox: 4 calls, 0 failed. Total spend under one cent. |
+| [`examples/weather.py`](https://github.com/CoronRing/railtracks-toolevo/blob/main/examples/weather.py) | A weather tool that wants "City, CC" but only says "The city." | 2 calls before healing, 1 after. Healing cost $0.0001. |
+| [`examples/blender_asset/build.py`](https://github.com/CoronRing/railtracks-toolevo/blob/main/examples/blender_asset/build.py) | An agent that builds 3D models in headless Blender. Three asset tools start from one-line descriptions that hide six rules; `run_blender` stays frozen. | Stool: 9 calls, 4 failed. Lamp and mailbox: 4 calls, 0 failed. Total spend under one cent. |
 
 ```bash
 git clone https://github.com/CoronRing/railtracks-toolevo && cd railtracks-toolevo
@@ -130,4 +131,4 @@ Version 0.1, an add-on outside the core Railtracks framework. Known limits: the 
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/CoronRing/railtracks-toolevo/blob/main/LICENSE)
